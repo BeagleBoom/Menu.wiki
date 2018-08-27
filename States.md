@@ -21,7 +21,7 @@ Each state has to be put in its own file, located in the `states` directory. The
   <dd>An array with state which events should be inherited. The events are added </dd>
 </dl>
 
-
+## Example state
 ```js
 module.exports = ({Arg0, Else}, api) => {
     return {
@@ -69,3 +69,13 @@ module.exports = ({Arg0, Else}, api) => {
     };
 };
 ``` 
+## Event Handler
+The entries of the events array have to be an array where the first element has to be a function which later is called with the events parameters. The function should check if the handler has to be called for the specific event and return the results in form of a boolean value. All other entries are the actual callback function which are called with the `api`, the states `data` and the event.
+
+```js
+[
+  (parameters)=>parameters[0]>5,
+  (api,data,{event,data})=>{console.log("The first parameter is > 5!")},
+  (api,data,{event,data})=>{console.log("I am also being called :-)")}
+]
+```
