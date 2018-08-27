@@ -16,7 +16,7 @@ Each state has to be put in its own file, located in the `states` directory. The
   <dt>resume</dt>
   <dd>This function is called when a state is being resumed. This happens when a loaded state loads another state, which later is unloaded.</dd>
   <dt>events</dt>
-  <dd>An object which holds the callback functions for incoming events</dd>
+  <dd>An object which holds the callback functions for incoming events. The key represents the event name. The value has to be an array with check-callback pairs (described below)</dd>
   <dt>extends</dt>
   <dd>An array with state which events should be inherited. The events are added </dd>
 </dl>
@@ -44,9 +44,6 @@ module.exports = ({Arg0, Else}, api) => {
             api.display("root", data);
         },
         start: (data) => {
-            api.getSettings().then((tmp) => {
-                data.settings = tmp;
-            });
             api.display("root", data);
         },
 
