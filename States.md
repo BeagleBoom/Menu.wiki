@@ -8,15 +8,17 @@ Each state has to be put in its own file, located in the `states` directory. The
   <dt>name</dt>
   <dd>The name of the state. It is used to load the state via the API.</dd>
   <dt>captions</dt>
-  <dd>The captions which should be displayed below the buttons and above the rotary encoders. The keys can be A, B,C and D for the buttons and R1, R2, R3 and R4 for the encoders. The values can either be the text which should be displayed or a colon in conjunction with a Fontawesome icon name([https://fontawesome.com/icons?d=gallery&m=free]).</dd>
+  <dd>The captions which should be displayed below the buttons and above the rotary encoders. The keys can be A, B,C and D for the buttons and R1, R2, R3 and R4 for the encoders. The values can either be the text which should be displayed or a colon in conjunction with a Fontawesome icon name([https://fontawesome.com/icons?d=gallery&m=free]). If a key is left out, the corresponding caption is hidden on that screen.</dd>
   <dt>data</dt>
   <dd>The mutable parts of the states data. </dd>
   <dt>start</dt>
-  <dd></dd>
+  <dd>The function is called when the state is loaded and put on the stack.</dd>
   <dt>resume</dt>
-  <dd></dd>
+  <dd>This function is called when a state is being resumed. This happens when a loaded state loads another state, which later is unloaded.</dd>
   <dt>events</dt>
-  <dd></dd>
+  <dd>An object which holds the callback functions for incoming events</dd>
+  <dt>extends</dt>
+  <dd>An array with state which events should be inherited. The events are added </dd>
 </dl>
 
 
