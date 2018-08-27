@@ -12,13 +12,13 @@ Each state has to be put in its own file, located in the `states` directory. The
   <dt>data</dt>
   <dd>The mutable parts of the states data. </dd>
   <dt>start</dt>
-  <dd>The function is called when the state is loaded and put on the stack.</dd>
+  <dd>The function is called when the state is loaded and put on the stack. The initial data object is passed as a parameter.</dd>
   <dt>resume</dt>
-  <dd>This function is called when a state is being resumed. This happens when a loaded state loads another state, which later is unloaded.</dd>
+  <dd>This function is called when a state is being resumed. This happens when a state loads another state, which later is unloaded. The state which is being removed from the stack can pass information to the resumed state. This is used for example by the keyboard state, which passes the entered text to the previous state. The resume function is called with the name of the unloaded state, the provided data and the data of the resumed state.</dd>
   <dt>events</dt>
   <dd>An object which holds the callback functions for incoming events. The key represents the event name. The value has to be an array with check-callback pairs (described below)</dd>
   <dt>extends</dt>
-  <dd>An array with state which events should be inherited. The events are added </dd>
+  <dd>An array with state which events should be inherited. The events are added after the handlers defined inside the state, but before any `Else` handler.</dd>
 </dl>
 
 ## Example state
@@ -79,3 +79,46 @@ The entries of the events array have to be an array where the first element has 
   (api,data,{event,data})=>{console.log("I am also being called :-)")}
 ]
 ```
+There exist two `helperFunctions` which ease the generation of check functions.
+
+<dl>
+<dt>Arg0(testValue)</dt>
+<dd>
+Checks if the first parameter equals `testValue`. Shorthand for 
+
+```js
+(args)=>args[0]===testValue
+```
+</dd>
+<dt>Else</dt>
+<dd>
+A function which returns `true` all the time. It is used as a default case, or when the parameters of an event do not matter. Additionally the usage of the `Else` function is used to determine the insert position of events of extended states (they are inserted below the states own handlers, but above the first `Else` handler). 
+</dd>
+</dl>
+
+##Api
+
+<dl>
+<dt>pushState(stateName, data={})</dt>
+<dd>Loads another state with the given name. If the data parameter is provided, it is merged with the states data.</dd>
+<dt>popState(data={})</dt>
+<dd>Unloads the current and resumes the previous state. The data is being passed to the resume function.</dd>
+<dt>send(event,parameters,recipient=3)</dt>
+<dd>Sends an event to the MessageQueue. Parameters has to be an array.</dd>
+<dt>sendView(event,parameters={})</dt>
+<dd>Sends an event to the Browser</dd>
+<dt>sendCaptions(captions)</dt>
+<dd>Sends new captions to the view. The structure of the parameter has to be the same as the `captions` key of the state definition.</dd>
+<dt>display(viewName,data)</dt>
+<dd>Loads a view inside the browser.</dd>
+<dt>settings.setDefault(key,value)</dt>
+<dd>Set a default value for a setting.</dd>
+<dt>settings.set(key,value)</dt>
+<dd>Set a setting.</dd>
+<dt>settings.unset(key)</dt>
+<dd>Unsets a setting.</dd>
+<dt>settings.get(name,[default])</dt>
+<dd>Loads a setting by name. If the specific key is not present, the default parameter is returned. If no default parameter was provided, the saved default for the key(if any) or `undefined` is returned.</dd>
+<dt>file.settings</dt>
+<dd>Same as `settings.*` but for settings for the currently loaded file.</dd>
+</dl>
