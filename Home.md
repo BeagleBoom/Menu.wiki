@@ -1,1 +1,1 @@
-Welcome to the Menu wiki!
+To extend the Menu, a [states](State) and a [views](View) have to be added.
