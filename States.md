@@ -1,1 +1,72 @@
-Welcome to the Menu wiki!
+# Overview
+The menu uses a stack based approach to transition between different *states*. Each state represents the logic for one screen, which can be displayed in the browser. In addition to states, it is possible to add views, which consists of html and JS code which is run in the browser.
+
+# States
+Each state has to be put in its own file, located in the `states` directory. The file has to export a function with the parameters `helperFunctions`and `api` and return an object with the following keys.
+
+<dl>
+  <dt>name</dt>
+  <dd>The name of the state. It is used to load the state via the API.</dd>
+  <dt>captions</dt>
+  <dd>The captions which should be displayed below the buttons and above the rotary encoders. The keys can be A, B,C and D for the buttons and R1, R2, R3 and R4 for the encoders. The values can either be the text which should be displayed or a colon in conjunction with a Fontawesome icon name([https://fontawesome.com/icons?d=gallery&m=free]).</dd>
+  <dt>data</dt>
+  <dd>The mutable parts of the states data. </dd>
+  <dt>start</dt>
+  <dd></dd>
+  <dt>resume</dt>
+  <dd></dd>
+  <dt>events</dt>
+  <dd></dd>
+</dl>
+
+
+```js
+module.exports = ({Arg0, Else}, api) => {
+    return {
+        name: "root",
+        captions: {
+            "A": ":battery-half",//Icon
+            "C": "Search",//text
+            "D": "Record"
+        },
+
+        data: {
+            settings: {}
+        },
+        resume: (name, returnData, data) => {
+            console.log("Resume root from:", name, returnData);
+            console.log("a", data);
+            api.getSettings().then((tmp) => {
+                data.settings = tmp
+            });
+            api.display("root", data);
+        },
+        start: (data) => {
+            api.getSettings().then((tmp) => {
+                data.settings = tmp;
+            });
+            api.display("root", data);
+        },
+
+        events: {
+            "BUTTON_UP": [
+                [Arg0("A"), [
+                    (api, data, event) => {
+                        api.pushState("load_sample", data);
+                    }
+                ]],
+                [Arg0("C"), [
+                    (api, data, event) => {
+                        api.pushState("sample_search", data);
+                    }
+                ]],
+                [Arg0("D"), [
+                    (api, data, event) => {
+                        api.pushState("sample_record", data);
+                    }
+                ]]
+            ]
+        }
+    };
+};
+``` 
