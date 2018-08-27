@@ -1,1 +1,1 @@
-To extend the Menu, a [states](State) and a [views](View) have to be added.
+To extend the Menu, a [state](States) and a [view](Views) have to be added.
