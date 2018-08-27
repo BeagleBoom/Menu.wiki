@@ -96,7 +96,7 @@ A function which returns `true` all the time. It is used as a default case, or w
 </dd>
 </dl>
 
-##Api
+## Api
 
 <dl>
 <dt>pushState(stateName, data={})</dt>
